@@ -1,179 +1,732 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Точка Опоры</title>
-<style>
-:root{--bg:#f6f4ed;--surface:#fffefa;--ink:#24352f;--muted:#718078;--green:#286b55;--green2:#e3eee7;--line:#e7e5dc;--shadow:0 12px 35px rgba(40,65,53,.07)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer;border:0}
-.topbar{min-height:72px;background:rgba(255,254,250,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(5vw,22px);position:sticky;top:0;z-index:5}
-.brand{font-weight:750;font-size:19px;display:flex;align-items:center;gap:10px}
-.logo{width:32px;height:32px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:18px}
-.nav{display:flex;gap:8px}.nav button{background:transparent;color:var(--muted);padding:9px 13px;border-radius:20px;font-size:14px}
-.nav button.active,.nav button:hover{background:var(--green2);color:var(--green)}
-.wrap{max-width:1120px;margin:auto;padding:42px 24px 80px}
-.eyebrow{color:var(--green);font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;padding:36px 0 52px}
-.hero h1{font:500 clamp(36px,5vw,58px)/1.08 Georgia,serif;margin:12px 0 18px;max-width:620px}
-.hero h1 em{color:var(--green);font-weight:400}
-.lead{font-size:17px;color:var(--muted);max-width:570px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.primary,.secondary{padding:13px 21px;border-radius:24px;font-weight:650}
-.primary{background:var(--green);color:white}.primary:hover{background:#1e5744}
-.secondary{background:var(--surface);color:var(--green);border:1px solid var(--line)}
-.hero-panel{background:var(--green2);border-radius:28px;padding:27px;min-height:280px}
-.panel-top{display:flex;justify-content:space-between;color:var(--green);font-size:13px}
-.mood-title{font:25px Georgia,serif;margin:24px 0 14px}
-.mood-options{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.mood{background:rgba(255,255,255,.75);border:1px solid transparent;border-radius:13px;padding:12px 8px;text-align:center;color:var(--ink);font-size:13px}
-.mood:hover,.mood.selected{border-color:var(--green);background:white}
-.recommendations{margin-top:20px;padding-top:18px;border-top:1px solid #c9dace}
-.recommendations h3{font:22px Georgia,serif;margin:0 0 12px}
-.recommendation-group+.recommendation-group{margin-top:18px}
-.resource-link{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;margin-top:8px;background:rgba(255,255,255,.82);border:1px solid #d9e5dc;border-radius:13px;color:var(--ink);text-decoration:none}
-.resource-link:hover{border-color:var(--green);background:white}
-.resource-link strong{display:block;font-size:14px}.resource-link small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.arrow{color:var(--green);font-size:19px;flex:none}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0}
-.section-head h2{font:32px Georgia,serif;margin:4px 0}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feature{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:21px}
-.feature .symbol{font-size:23px}.feature h3{margin:12px 0 5px;font-size:17px}
-.feature p{color:var(--muted);font-size:14px;margin:0}
-.page-title{font:42px Georgia,serif;margin:8px 0}
-.toolbar{display:flex;gap:12px;margin:25px 0 18px;flex-wrap:wrap}
-.search{flex:1;min-width:220px;padding:13px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);outline:none}
-.search:focus{border-color:var(--green)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.chip{background:var(--surface);border:1px solid var(--line);padding:8px 13px;border-radius:20px;color:var(--muted);font-size:13px}
-.chip.active{background:var(--green2);border-color:#c7dbce;color:var(--green)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.test-card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:20px;display:flex;flex-direction:column;min-height:205px}
-.tag{font-size:11px;color:var(--green);background:var(--green2);padding:5px 9px;border-radius:20px;align-self:flex-start}
-.test-card h3{font:23px Georgia,serif;margin:15px 0 8px}
-.test-card p{color:var(--muted);font-size:14px;margin:0 0 18px}
-.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:12px;color:var(--muted)}
-.text-btn{background:transparent;color:var(--green);font-weight:700;padding:7px 0;text-decoration:none}
-.resource-list{display:grid;gap:8px;margin-top:15px}
-.resource-list .resource-link{margin:0}
-.empty{text-align:center;color:var(--muted);padding:35px;grid-column:1/-1}
-.footer{border-top:1px solid var(--line);padding:24px;text-align:center;color:var(--muted);font-size:12px}
-@media(max-width:760px){.topbar{flex-wrap:wrap;gap:10px;padding:13px 18px}.nav{order:3;width:100%;overflow:auto}.nav button{white-space:nowrap}.hero{grid-template-columns:1fr;padding-top:15px}.feature-grid,.cards{grid-template-columns:1fr}.wrap{padding:28px 17px 55px}.page-title{font-size:35px}.mood-options{grid-template-columns:repeat(2,1fr)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Точка Опоры</title>
+  <style>
+    :root {
+      --bg: #f6f4ed;
+      --surface: #fffefa;
+      --ink: #24352f;
+      --muted: #718078;
+      --green: #286b55;
+      --green-dark: #1e5744;
+      --green-soft: #e3eee7;
+      --line: #e7e5dc;
+      --shadow: 0 12px 35px rgba(40, 65, 53, .07);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 Inter, Arial, sans-serif;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; border: 0; }
+
+    .topbar {
+      min-height: 72px;
+      background: rgba(255, 254, 250, .97);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px max(5vw, 22px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      font-weight: 750;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      z-index: 1;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+    .nav {
+      display: flex;
+      gap: 8px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+    }
+    .nav button {
+      background: transparent;
+      color: var(--muted);
+      padding: 9px 13px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+    .nav button.active, .nav button:hover {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .header-action {
+      background: transparent;
+      color: var(--green);
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 1120px; margin: auto; padding: 42px 24px 80px; min-height: 70vh; }
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 700;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 38px;
+      align-items: center;
+      padding: 28px 0 52px;
+    }
+    .hero h1 {
+      font: 500 clamp(36px, 5vw, 58px)/1.08 Georgia, serif;
+      margin: 12px 0 18px;
+      max-width: 620px;
+    }
+    .hero h1 em { color: var(--green); font-weight: 400; }
+    .lead { font-size: 17px; color: var(--muted); max-width: 570px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .primary, .secondary {
+      padding: 13px 21px;
+      border-radius: 24px;
+      font-weight: 650;
+    }
+    .primary { background: var(--green); color: white; }
+    .primary:hover { background: var(--green-dark); }
+    .secondary { background: var(--surface); color: var(--green); border: 1px solid var(--line); }
+
+    .hero-panel {
+      background: var(--green-soft);
+      border-radius: 28px;
+      padding: 27px;
+      min-height: 320px;
+    }
+    .panel-top { display: flex; justify-content: space-between; gap: 12px; color: var(--green); font-size: 13px; }
+    .mood-title { font: 25px/1.2 Georgia, serif; margin: 23px 0 8px; }
+    .mood-hint { color: #62766b; font-size: 13px; margin: 0 0 16px; }
+    .mood-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .mood {
+      background: rgba(255,255,255,.78);
+      border: 1px solid transparent;
+      border-radius: 13px;
+      padding: 12px 11px;
+      text-align: left;
+      color: var(--ink);
+      font-size: 13px;
+      min-height: 48px;
+      transition: .15s ease;
+    }
+    .mood:hover, .mood.selected { border-color: var(--green); background: white; }
+    .mood.selected { box-shadow: 0 0 0 2px rgba(40,107,85,.10); }
+    .recommendations {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid #c9dace;
+    }
+    .recommendations-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .recommendations h3 { font: 22px Georgia, serif; margin: 0; }
+    .recommendations-intro { color: #62766b; font-size: 12px; margin: 4px 0 12px; }
+    .recommendation-group + .recommendation-group { margin-top: 16px; }
+    .recommendation-group h4 { font-size: 13px; color: var(--green); margin: 0 0 7px; }
+    .resource-link {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      margin-top: 7px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid #d9e5dc;
+      border-radius: 13px;
+      color: var(--ink);
+      text-align: left;
+    }
+    .resource-link:hover { border-color: var(--green); background: white; }
+    .resource-link strong { display: block; font-size: 14px; }
+    .resource-link small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .arrow { color: var(--green); font-size: 19px; flex: none; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 20px 0; }
+    .section-head h2 { font: 32px Georgia, serif; margin: 4px 0; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 21px;
+    }
+    .feature .symbol { font-size: 23px; }
+    .feature h3 { margin: 12px 0 5px; font-size: 17px; }
+    .feature p { color: var(--muted); font-size: 14px; margin: 0; }
+
+    .page-title { font: 42px Georgia, serif; margin: 8px 0; }
+    .page-lead { color: var(--muted); max-width: 720px; }
+    .toolbar { display: flex; gap: 12px; margin: 25px 0 18px; flex-wrap: wrap; }
+    .search {
+      flex: 1;
+      min-width: 220px;
+      padding: 13px 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      outline: none;
+    }
+    .search:focus { border-color: var(--green); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chip.active { background: var(--green-soft); border-color: #c7dbce; color: var(--green); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .test-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      min-height: 215px;
+    }
+    .tag {
+      font-size: 11px;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 9px;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+    .test-card h3 { font: 23px Georgia, serif; margin: 15px 0 8px; }
+    .test-card p { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .text-btn { background: transparent; color: var(--green); font-weight: 700; padding: 7px 0; }
+    .empty { text-align: center; color: var(--muted); padding: 35px; grid-column: 1/-1; }
+    .back-btn {
+      background: transparent;
+      color: var(--green);
+      padding: 5px 0;
+      font-weight: 650;
+      margin-bottom: 18px;
+    }
+    .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 30px; align-items: start; margin-top: 25px; }
+    .detail-content, .side-note, .quiz-card, .result-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+    }
+    .detail-content h2 { font: 27px Georgia, serif; margin: 0 0 12px; }
+    .detail-content p { color: #52645b; }
+    .side-note { background: var(--green-soft); border: 0; font-size: 14px; color: #52645b; }
+    .side-note strong { color: var(--green); }
+    .notice {
+      border-left: 3px solid var(--green);
+      background: #f0f5f0;
+      padding: 12px 15px;
+      border-radius: 0 12px 12px 0;
+      color: #52645b;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+    .quiz-card { max-width: 760px; margin-top: 25px; }
+    .quiz-progress { height: 6px; background: var(--green-soft); border-radius: 10px; overflow: hidden; margin: 12px 0 25px; }
+    .quiz-progress span { display: block; height: 100%; background: var(--green); transition: width .2s ease; }
+    .question { font: 25px/1.3 Georgia, serif; margin: 0 0 20px; }
+    .answers { display: grid; gap: 10px; }
+    .answer {
+      width: 100%;
+      padding: 14px 16px;
+      text-align: left;
+      background: #f8f8f3;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--ink);
+    }
+    .answer:hover, .answer.selected { border-color: var(--green); background: var(--green-soft); }
+    .quiz-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
+    .result-card { max-width: 760px; margin-top: 25px; }
+    .result-score { font: 52px Georgia, serif; color: var(--green); margin: 8px 0; }
+    .footer { border-top: 1px solid var(--line); padding: 24px; text-align: center; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 850px) {
+      .topbar { padding-left: 20px; padding-right: 20px; }
+      .nav { position: static; transform: none; margin: 0 auto; }
+      .header-action { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .detail-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 650px) {
+      .topbar { flex-wrap: wrap; gap: 8px; justify-content: center; }
+      .brand { width: 100%; justify-content: center; }
+      .nav { width: 100%; justify-content: center; overflow-x: auto; }
+      .nav button { white-space: nowrap; padding: 8px 10px; }
+      .wrap { padding: 28px 17px 55px; }
+      .hero { padding-top: 12px; gap: 25px; }
+      .feature-grid, .cards { grid-template-columns: 1fr; }
+      .page-title { font-size: 35px; }
+      .mood-options { grid-template-columns: repeat(2, 1fr); }
+      .hero-panel { padding: 21px; }
+      .section-head h2 { font-size: 27px; }
+      .detail-content, .side-note, .quiz-card, .result-card { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><span class="logo">✳</span> Точка Опоры</div>
-  <nav class="nav" aria-label="Основная навигация">
-    <button data-page="home" class="active">Главная</button>
-    <button data-page="catalog">Тесты и материалы</button>
-    <button data-page="help">Самопомощь</button>
-  </nav>
-</header>
-<main class="wrap" id="app"></main>
-<footer class="footer">Точка Опоры</footer>
-<script>
-const app=document.getElementById('app');
+  <header class="topbar">
+    <div class="brand"><span class="logo">✳</span> Точка Опоры</div>
+    <nav class="nav" aria-label="Основная навигация">
+      <button data-page="home" class="active">Главная</button>
+      <button data-page="catalog">Тесты и материалы</button>
+      <button data-page="help">Самопомощь</button>
+    </nav>
+    <button class="header-action" onclick="showLoginNotice()">Войти</button>
+  </header>
 
-const resources=[
-  {group:'Узнать себя',category:'Самопознание',items:[
-    {type:'Тест',title:'16 типов личности',description:'Познавательный тест',url:'https://vopore.ru/assessment/type16'},
-    {type:'Тест',title:'Тест на профориентацию',description:'Какая работа подходит',url:'https://vopore.ru/assessment/career_interests'},
-    {type:'Инструмент',title:'Чего я хочу',description:'Ценности и направление',url:'https://vopore.ru/tools/values-and-direction'}
-  ]},
-  {group:'Не сплю',category:'Сон и отдых',items:[
-    {type:'Тест',title:'Тест на бессонницу SCI-8',description:'8 вопросов · 2 мин',url:'https://vopore.ru/assessment/sci8'},
-    {type:'Гид',title:'Не могу уснуть',description:'Что делать этой ночью',url:'https://vopore.ru/guides/sleep-onset'},
-    {type:'Программа',title:'Проблемы со сном',description:'Уроки и практика',url:'https://vopore.ru/support/insomnia'}
-  ]}
-];
+  <main class="wrap" id="app"></main>
+  <footer class="footer">Точка Опоры</footer>
 
-let page='home',query='',category='Все',selectedMood='';
+  <script>
+    const app = document.getElementById('app');
 
-function resourceLink(item){
-  return `<a class="resource-link" href="${item.url}" target="_blank" rel="noopener noreferrer">
-    <span><strong>${item.type} · ${item.title}</strong><small>${item.description}</small></span>
-    <span class="arrow" aria-hidden="true">↗</span>
-  </a>`;
-}
+    // Адреса исходных материалов хранятся только как справочные данные.
+    // Переходы между разделами выполняются по внутренним идентификаторам.
+    const resources = [
+      {
+        id: 'type16', group: 'Узнать себя', category: 'Самопознание',
+        type: 'Тест', title: '16 типов личности',
+        description: 'Познавательный тест о личностных особенностях.',
+        source: 'https://vopore.ru/assessment/type16',
+        duration: 'Около 5 минут', kind: 'quiz',
+        detail: 'Познакомьтесь с форматом теста, который предлагает поразмышлять о привычных способах воспринимать информацию, принимать решения и взаимодействовать с окружающими.'
+      },
+      {
+        id: 'career', group: 'Узнать себя', category: 'Самопознание',
+        type: 'Тест', title: 'Тест на профориентацию',
+        description: 'Исследование интересов и предпочтений в работе.',
+        source: 'https://vopore.ru/assessment/career_interests',
+        duration: 'Около 5 минут', kind: 'quiz',
+        detail: 'Материал помогает посмотреть на профессиональные интересы и направления деятельности. Результат стоит воспринимать как повод для дальнейшего размышления, а не как окончательный выбор профессии.'
+      },
+      {
+        id: 'values', group: 'Узнать себя', category: 'Самопознание',
+        type: 'Инструмент', title: 'Чего я хочу',
+        description: 'Размышление о ценностях и личном направлении.',
+        source: 'https://vopore.ru/tools/values-and-direction',
+        duration: 'Практика', kind: 'guide',
+        detail: 'Инструмент для самостоятельного размышления о том, что важно, какие цели откликаются и в каком направлении хотелось бы двигаться.'
+      },
+      {
+        id: 'sci8', group: 'Не сплю', category: 'Сон и отдых',
+        type: 'Тест', title: 'Тест на бессонницу SCI-8',
+        description: 'Краткий опросник, связанный с оценкой сна.',
+        source: 'https://vopore.ru/assessment/sci8',
+        duration: 'Около 2 минут', kind: 'quiz',
+        detail: 'Краткий опросник, посвящённый качеству сна и трудностям с засыпанием.'
+      },
+      {
+        id: 'sleep-guide', group: 'Не сплю', category: 'Сон и отдых',
+        type: 'Гид', title: 'Не могу уснуть',
+        description: 'Материал о том, что можно попробовать этой ночью.',
+        source: 'https://vopore.ru/guides/sleep-onset',
+        duration: 'Чтение', kind: 'guide',
+        detail: 'Практические рекомендации, которые помогут разобраться, что может мешать засыпанию.'
+      },
+      {
+        id: 'insomnia', group: 'Не сплю', category: 'Сон и отдых',
+        type: 'Программа', title: 'Проблемы со сном',
+        description: 'Тема сна, последовательные уроки и практика.',
+        source: 'https://vopore.ru/support/insomnia',
+        duration: 'Программа', kind: 'guide',
+        detail: 'Материалы о проблемах со сном, последовательные уроки и практические упражнения.'
+      }
+    ];
 
-function recommendationsForMood(mood){
-  if(!mood) return '';
-  let chosen;
-  if(mood==='Усталость') chosen=[resources[1]];
-  else if(mood==='Спокойствие'||mood==='Интерес') chosen=[resources[0]];
-  else chosen=resources;
-  return `<div class="recommendations" aria-live="polite">
-    <h3>Что может быть полезно</h3>
-    ${chosen.map(group=>`<section class="recommendation-group">
-      <h3>${group.group}</h3>
-      ${group.items.map(resourceLink).join('')}
-    </section>`).join('')}
-  </div>`;
-}
+    const moods = [
+      { id: 'self', label: 'Хочу лучше понять себя', ids: ['type16', 'career', 'values'], caption: 'Подборка для самопознания и изучения интересов.' },
+      { id: 'sleep', label: 'Не сплю', ids: ['sci8', 'sleep-guide', 'insomnia'], caption: 'Материалы, посвящённые сну и отдыху.' },
+      { id: 'tired', label: 'Чувствую усталость', ids: ['sleep-guide', 'insomnia'], caption: 'Можно начать с материалов о сне и восстановлении.' },
+      { id: 'tense', label: 'Чувствую напряжение', ids: ['sleep-guide', 'values'], caption: 'Небольшая подборка материалов для спокойного изучения.' },
+      { id: 'direction', label: 'Ищу направление', ids: ['career', 'values'], caption: 'Материалы о профессиональных интересах и личных ориентирах.' },
+      { id: 'unsure', label: 'Пока не знаю', ids: resources.map(item => item.id), caption: 'Посмотрите материалы на разные темы и выберите то, что откликается.' }
+    ];
 
-function home(){
- const moods=['Спокойствие','Усталость','Напряжение','Интерес','Не знаю','Другое'];
- return `<section class="hero">
-  <div>
-    <div class="eyebrow">Пространство для заботы о себе</div>
-    <h1>Лучше понимать себя — <em>маленькими шагами</em></h1>
-    <p class="lead">Тесты и практические материалы, которые помогают внимательнее относиться к своему состоянию и повседневным привычкам.</p>
-    <div class="actions">
-      <button class="primary" onclick="setPage('catalog')">Подобрать материал <span aria-hidden="true">→</span></button>
-      <button class="secondary" onclick="setPage('help')">Самопомощь</button>
-    </div>
-  </div>
-  <div class="hero-panel">
-    <div class="panel-top"><span>Подобрать материалы</span><span>01 / 01</span></div>
-    <div class="mood-title">Что сейчас ближе всего к вашему состоянию?</div>
-    <div class="mood-options">
-      ${moods.map(m=>`<button class="mood ${selectedMood===m?'selected':''}" aria-pressed="${selectedMood===m}" onclick="selectMood('${m}')">${m}</button>`).join('')}
-    </div>
-    ${recommendationsForMood(selectedMood)}
-  </div>
- </section>
- <div class="section-head"><div><div class="eyebrow">С чего начать</div><h2>Выберите подходящий формат</h2></div></div>
- <section class="feature-grid">
-  <article class="feature"><div class="symbol">◉</div><h3>Психологические тесты</h3><p>Тесты для самопознания и оценки повседневных привычек.</p></article>
-  <article class="feature"><div class="symbol">✳</div><h3>Практические упражнения</h3><p>Небольшие действия, которые можно включить в повседневную жизнь.</p></article>
-  <article class="feature"><div class="symbol">▤</div><h3>Материалы о самопомощи</h3><p>Информация и практические рекомендации по разным темам.</p></article>
- </section>`;
-}
+    const quizQuestions = {
+      type16: [
+        { q: 'В свободное время вам чаще хочется…', a: ['Побыть наедине с собой', 'Провести время с другими людьми'] },
+        { q: 'При знакомстве с новой темой вы обычно…', a: ['Сначала изучаете общую картину', 'Обращаете внимание на конкретные детали'] },
+        { q: 'При принятии решения для вас важнее…', a: ['Логика и последовательность', 'Личные ценности и влияние на людей'] }
+      ],
+      career: [
+        { q: 'Какие задачи вам интереснее?', a: ['Анализировать информацию и искать закономерности', 'Общаться, помогать и взаимодействовать с людьми'] },
+        { q: 'Какой формат работы вам ближе?', a: ['Чёткая структура и понятные правила', 'Свобода действий и разнообразие задач'] },
+        { q: 'Что приносит больше удовлетворения?', a: ['Решить сложную задачу', 'Увидеть практическую пользу своей работы'] }
+      ],
+      sci8: [
+        { q: 'Как часто в последнее время вам бывает трудно заснуть?', a: ['Редко или никогда', 'Иногда', 'Часто'] },
+        { q: 'Насколько вы удовлетворены качеством своего сна?', a: ['Удовлетворён(а)', 'Не вполне удовлетворён(а)', 'Не удовлетворён(а)'] },
+        { q: 'Насколько сон влияет на ваше самочувствие днём?', a: ['Почти не влияет', 'Заметно влияет', 'Сильно влияет'] }
+      ]
+    };
 
-function selectMood(mood){selectedMood=mood;render();const panel=document.querySelector('.recommendations');if(panel)panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+    let page = 'home';
+    let query = '';
+    let category = 'Все';
+    let selectedMood = '';
+    let currentResource = null;
+    let questionIndex = 0;
+    let answers = [];
 
-function catalog(){
- const all=resources.flatMap(g=>g.items.map(item=>({...item,group:g.group,category:g.category})));
- const filtered=all.filter(x=>(category==='Все'||x.category===category)&&(`${x.title} ${x.description} ${x.group} ${x.type}`).toLowerCase().includes(query.toLowerCase()));
- return `<div class="eyebrow">Каталог</div><h1 class="page-title">Тесты и материалы</h1>
- <p class="muted">Выберите материал по интересующей теме.</p>
- <div class="toolbar"><input class="search" placeholder="Поиск по названию или теме…" value="${query.replaceAll('"','&quot;')}" oninput="query=this.value;renderCatalogKeepFocus(this.selectionStart)"></div>
- <div class="filters">${['Все','Самопознание','Сон и отдых'].map(c=>`<button class="chip ${category===c?'active':''}" onclick="category='${c}';render()">${c}</button>`).join('')}</div>
- <div class="cards">${filtered.length?filtered.map(x=>`<article class="test-card"><span class="tag">${x.type} · ${x.group}</span><h3>${x.title}</h3><p>${x.description}</p><div class="card-bottom"><span>${x.category}</span><a class="text-btn" href="${x.url}" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div></article>`).join(''):'<div class="empty">По вашему запросу ничего не найдено. Попробуйте изменить формулировку или выбрать другую категорию.</div>'}</div>`;
-}
+    function getResource(id) {
+      return resources.find(item => item.id === id);
+    }
 
-function renderCatalogKeepFocus(pos){render();const input=document.querySelector('.search');if(input){input.focus();input.setSelectionRange(pos,pos);}}
-function help(){
- return `<div class="eyebrow">Практические материалы</div><h1 class="page-title">Самопомощь</h1>
- <p class="muted">Материалы и практики, сгруппированные по темам.</p>
- <div class="cards">
-  <article class="test-card"><span class="tag">Сон и отдых</span><h3>Не могу уснуть</h3><p>Рекомендации о том, что можно сделать этой ночью.</p><div class="card-bottom"><span>Гид</span><a class="text-btn" href="https://vopore.ru/guides/sleep-onset" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div></article>
-  <article class="test-card"><span class="tag">Сон и отдых</span><h3>Проблемы со сном</h3><p>Последовательная программа с уроками и практикой.</p><div class="card-bottom"><span>Программа</span><a class="text-btn" href="https://vopore.ru/support/insomnia" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div></article>
-  <article class="test-card"><span class="tag">Самопознание</span><h3>Чего я хочу</h3><p>Инструмент для размышления о ценностях и направлении.</p><div class="card-bottom"><span>Инструмент</span><a class="text-btn" href="https://vopore.ru/tools/values-and-direction" target="_blank" rel="noopener noreferrer">Открыть ↗</a></div></article>
- </div>`;
-}
+    function resourceButton(item, compact = false) {
+      return `
+        <button class="resource-link" type="button" onclick="openResource('${item.id}')">
+          <span>
+            <strong>${item.type} · ${item.title}</strong>
+            <small>${item.description}${compact ? '' : ' · ' + item.duration}</small>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>`;
+    }
 
-function setPage(next){page=next;query='';category='Все';render();window.scrollTo(0,0);}
-function render(){
- app.innerHTML=page==='home'?home():page==='catalog'?catalog():help();
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-render();
-</script>
+    function recommendationsForMood(moodId) {
+      if (!moodId) return '';
+      const mood = moods.find(item => item.id === moodId);
+      if (!mood) return '';
+      const chosen = mood.ids.map(getResource).filter(Boolean);
+      return `
+        <div class="recommendations" aria-live="polite">
+          <div class="recommendations-head">
+            <h3>Подходящие материалы</h3>
+          </div>
+          <p class="recommendations-intro">${mood.caption}</p>
+          <div class="recommendation-group">
+            ${chosen.map(item => resourceButton(item, true)).join('')}
+          </div>
+        </div>`;
+    }
+
+    function home() {
+      return `
+        <section class="hero">
+          <div>
+            <div class="eyebrow">Пространство для заботы о себе</div>
+            <h1>Лучше понимать себя — <em>маленькими шагами</em></h1>
+            <p class="lead">Тесты и практические материалы, которые помогают внимательнее относиться к своему состоянию и повседневным привычкам.</p>
+            <div class="actions">
+              <button class="primary" onclick="setPage('catalog')">Подобрать материал <span aria-hidden="true">→</span></button>
+              <button class="secondary" onclick="setPage('help')">Самопомощь</button>
+            </div>
+          </div>
+          <div class="hero-panel">
+            <div class="panel-top"><span>Подбор по состоянию</span><span>Выберите вариант</span></div>
+            <div class="mood-title">Что сейчас ближе всего к вашему состоянию?</div>
+            <p class="mood-hint">Выберите один вариант — ниже появится подборка материалов.</p>
+            <div class="mood-options">
+              ${moods.map(m => `
+                <button class="mood ${selectedMood === m.id ? 'selected' : ''}"
+                  aria-pressed="${selectedMood === m.id}"
+                  onclick="selectMood('${m.id}')">${m.label}</button>`).join('')}
+            </div>
+            ${recommendationsForMood(selectedMood)}
+          </div>
+        </section>
+        <div class="section-head">
+          <div><div class="eyebrow">С чего начать</div><h2>Выберите подходящий формат</h2></div>
+        </div>
+        <section class="feature-grid">
+          <article class="feature"><div class="symbol">◉</div><h3>Психологические тесты</h3><p>Тесты для самопознания и оценки повседневных привычек.</p></article>
+          <article class="feature"><div class="symbol">✳</div><h3>Практические упражнения</h3><p>Небольшие действия, которые можно включить в повседневную жизнь.</p></article>
+          <article class="feature"><div class="symbol">▤</div><h3>Материалы о самопомощи</h3><p>Информация и практические рекомендации по разным темам.</p></article>
+        </section>`;
+    }
+
+    function selectMood(moodId) {
+      selectedMood = selectedMood === moodId ? '' : moodId;
+      render();
+      const panel = document.querySelector('.recommendations');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function catalog() {
+      const all = resources.map(item => ({ ...item }));
+      const filtered = all.filter(item =>
+        (category === 'Все' || item.category === category) &&
+        `${item.title} ${item.description} ${item.group} ${item.type}`.toLowerCase().includes(query.toLowerCase())
+      );
+      return `
+        <div class="eyebrow">Каталог</div>
+        <h1 class="page-title">Тесты и материалы</h1>
+        <p class="page-lead">Выберите материал по интересующей теме.</p>
+        <div class="toolbar">
+          <input class="search" placeholder="Поиск по названию или теме…" value="${escapeHtml(query)}"
+            oninput="query=this.value;renderCatalogKeepFocus(this.selectionStart)">
+        </div>
+        <div class="filters">
+          ${['Все', 'Самопознание', 'Сон и отдых'].map(c =>
+            `<button class="chip ${category === c ? 'active' : ''}" onclick="category='${c}';render()">${c}</button>`
+          ).join('')}
+        </div>
+        <div class="cards">
+          ${filtered.length ? filtered.map(item => `
+            <article class="test-card">
+              <span class="tag">${item.type} · ${item.group}</span>
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+              <div class="card-bottom"><span>${item.category} · ${item.duration}</span>
+                <button class="text-btn" onclick="openResource('${item.id}')">Открыть →</button>
+              </div>
+            </article>`).join('') :
+            '<div class="empty">По вашему запросу ничего не найдено. Попробуйте изменить формулировку или выбрать другую категорию.</div>'}
+        </div>`;
+    }
+
+    function renderCatalogKeepFocus(pos) {
+      render();
+      const input = document.querySelector('.search');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(pos, pos);
+      }
+    }
+
+    function help() {
+      const helpItems = resources.filter(item => item.kind === 'guide');
+      return `
+        <div class="eyebrow">Практические материалы</div>
+        <h1 class="page-title">Самопомощь</h1>
+        <p class="page-lead">Материалы и практики, сгруппированные по темам.</p>
+        <div class="cards" style="margin-top:25px">
+          ${helpItems.map(item => `
+            <article class="test-card">
+              <span class="tag">${item.category}</span>
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+              <div class="card-bottom"><span>${item.type}</span>
+                <button class="text-btn" onclick="openResource('${item.id}')">Открыть →</button>
+              </div>
+            </article>`).join('')}
+        </div>`;
+    }
+
+    function openResource(id) {
+      currentResource = getResource(id);
+      if (!currentResource) return;
+      page = 'detail';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function detail() {
+      const item = currentResource;
+      if (!item) return home();
+      const isQuiz = item.kind === 'quiz';
+      return `
+        <button class="back-btn" onclick="goBackToCatalog()">← Назад к материалам</button>
+        <div class="eyebrow">${item.category} · ${item.type}</div>
+        <h1 class="page-title">${item.title}</h1>
+        <p class="page-lead">${item.description}</p>
+        <div class="detail-layout">
+          <section class="detail-content">
+            <h2>О материале</h2>
+            <p>${item.detail}</p>
+            <p><strong>Формат:</strong> ${item.type}. <strong>Продолжительность:</strong> ${item.duration}.</p>
+            ${isQuiz
+              ? `<button class="primary" onclick="startQuiz('${item.id}')">Начать тест →</button>`
+              : `<button class="primary" onclick="showGuide('${item.id}')">Открыть материал →</button>`}
+          </section>
+          <aside class="side-note">
+            <strong>Важно</strong>
+            <p>Результаты тестов не являются диагнозом, медицинской рекомендацией или профессиональной оценкой.</p>
+            <p>Вы можете вернуться к материалам и выбрать другую тему.</p>
+          </aside>
+        </div>`;
+    }
+
+    function goBackToCatalog() {
+      page = 'catalog';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function showGuide(id) {
+      const item = getResource(id);
+      page = 'guide';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function guide() {
+      const item = currentResource;
+      if (!item) return home();
+      return `
+        <button class="back-btn" onclick="openResource('${item.id}')">← К описанию материала</button>
+        <div class="eyebrow">${item.category} · Практический материал</div>
+        <h1 class="page-title">${item.title}</h1>
+        <div class="detail-content" style="margin-top:24px;max-width:780px">
+          <h2>${item.description}</h2>
+          <p>${item.detail}</p>
+          <p>Здесь собраны материалы по выбранной теме. Вы можете ознакомиться с рекомендациями и вернуться к другим разделам.</p>
+          <button class="secondary" onclick="goBackToCatalog()">Вернуться к материалам</button>
+        </div>`;
+    }
+
+    function startQuiz(id) {
+      currentResource = getResource(id);
+      questionIndex = 0;
+      answers = [];
+      page = 'quiz';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function quiz() {
+      const questions = quizQuestions[currentResource?.id] || [];
+      if (!questions.length) return detail();
+      const q = questions[questionIndex];
+      return `
+        <button class="back-btn" onclick="openResource('${currentResource.id}')">← К описанию теста</button>
+        <div class="eyebrow">${currentResource.title}</div>
+        <h1 class="page-title">Прохождение теста</h1>
+        <section class="quiz-card">
+          <div class="panel-top"><span>Вопрос ${questionIndex + 1} из ${questions.length}</span><span>${Math.round((questionIndex / questions.length) * 100)}%</span></div>
+          <div class="quiz-progress"><span style="width:${(questionIndex / questions.length) * 100}%"></span></div>
+          <h2 class="question">${q.q}</h2>
+          <div class="answers">
+            ${q.a.map((answer, i) => `
+              <button class="answer ${answers[questionIndex] === i ? 'selected' : ''}"
+                onclick="chooseAnswer(${i})">${answer}</button>`).join('')}
+          </div>
+          <div class="quiz-actions">
+            <button class="secondary" onclick="previousQuestion()" ${questionIndex === 0 ? 'disabled' : ''}>Назад</button>
+            <button class="primary" onclick="nextQuestion()" ${answers[questionIndex] === undefined ? 'disabled' : ''}>
+              ${questionIndex === questions.length - 1 ? 'Завершить' : 'Далее'}
+            </button>
+          </div>
+        </section>`;
+    }
+
+    function chooseAnswer(index) {
+      answers[questionIndex] = index;
+      render();
+    }
+
+    function previousQuestion() {
+      if (questionIndex > 0) questionIndex--;
+      render();
+    }
+
+    function nextQuestion() {
+      const questions = quizQuestions[currentResource?.id] || [];
+      if (answers[questionIndex] === undefined) return;
+      if (questionIndex < questions.length - 1) {
+        questionIndex++;
+        render();
+      } else {
+        page = 'result';
+        render();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function result() {
+      const total = answers.filter(value => value !== undefined).length;
+      return `
+        <div class="eyebrow">Тест завершён</div>
+        <h1 class="page-title">Ваш результат</h1>
+        <section class="result-card">
+          <div class="result-score">${total} / ${(quizQuestions[currentResource?.id] || []).length}</div>
+          <h2 style="font:26px Georgia,serif;margin:0 0 10px">Спасибо за ответы</h2>
+          <p class="page-lead">Вы завершили тест «${currentResource?.title || ''}».</p>
+          <div class="notice">Результат отражает количество заполненных ответов. Психологический профиль или клинический показатель не рассчитывается.</div>
+          <button class="primary" onclick="setPage('catalog')">Вернуться к материалам</button>
+          <button class="secondary" style="margin-left:8px" onclick="startQuiz('${currentResource.id}')">Пройти ещё раз</button>
+        </section>`;
+    }
+
+    function setPage(next) {
+      page = next;
+      query = '';
+      category = 'Все';
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function showLoginNotice() {
+      alert('Функция входа временно недоступна.');
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[char]);
+    }
+
+    function render() {
+      const views = {
+        home, catalog, help, detail, guide, quiz, result
+      };
+      app.innerHTML = (views[page] || home)();
+      document.querySelectorAll('.nav button').forEach(button => {
+        const activePage = page === 'detail' || page === 'quiz' || page === 'result' || page === 'guide'
+          ? (page === 'guide' ? 'help' : 'catalog')
+          : page;
+        button.classList.toggle('active', button.dataset.page === activePage);
+      });
+    }
+
+    document.querySelectorAll('.nav button').forEach(button => {
+      button.addEventListener('click', () => setPage(button.dataset.page));
+    });
+
+    render();
+  </script>
 </body>
 </html>
